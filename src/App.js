@@ -2,6 +2,8 @@ import React, {useState} from 'react'
 import './App.css';
 import NavBar from './Components/NavBar';
 import News from './Components/News';
+import HomePage from './Components/HomePage';
+import Footer from './Components/Footer';
 import {
   BrowserRouter as Router,
   Routes,
@@ -19,11 +21,11 @@ const App = ()=> {
         <Router>
           <NavBar />
           <LoadingBar
-            color="#f11946"
+            color="#cc0000"
             progress={progress}
           />
           <Routes>
-            <Route exact path="/" element={<News setProgress={setProgress} key="general" pageSize={pageSize} apiKey={apiKey} country="us" category="general" />}></Route>
+            <Route exact path="/" element={<HomePage setProgress={setProgress} apiKey={apiKey} />}></Route>
             <Route exact path="/business" element={<News setProgress={setProgress} key="business" pageSize={pageSize} apiKey={apiKey} country="us" category="business" />}></Route>
             <Route exact path="/entertainment" element={<News setProgress={setProgress} key="entertainment" pageSize={pageSize} apiKey={apiKey} country="us" category="entertainment" />}></Route>
             <Route exact path="/general" element={<News setProgress={setProgress} key="general" pageSize={pageSize} apiKey={apiKey} country="us" category="general" />}></Route>
@@ -32,6 +34,7 @@ const App = ()=> {
             <Route exact path="/sports" element={<News setProgress={setProgress} key="sports" pageSize={pageSize} apiKey={apiKey} country="us" category="sports" />}></Route>
             <Route exact path="/technology" element={<News setProgress={setProgress} key="technology" pageSize={pageSize} apiKey={apiKey} country="us" category="technology" />}></Route>
           </Routes>
+          <Footer />
         </Router>
       </div>
 
